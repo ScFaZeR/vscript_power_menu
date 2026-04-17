@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - VScript Power</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #3b454e;
+            --heading-color: #242a31;
+            --sidebar-bg: #f5f7f9;
+            --sidebar-border: #e6ecf1;
+            --primary-color: #ff5000;
+            --code-bg: #f5f7f9;
+            --code-border: #e6ecf1;
+            --code-color: #d14;
+            --nav-color: #5c6975;
+            --nav-hover-bg: #e6ecf1;
+            --nav-group-color: #9daab6;
+            --alert-success-bg: rgba(16, 185, 129, 0.05);
+            --alert-warning-bg: rgba(255, 80, 0, 0.05);
+            --btn-bg: #ffffff;
+            --btn-border: #cdd4da;
+        }
+
+        body.dark-theme {
+            --bg-color: #1a1d21;
+            --text-color: #a0acb9;
+            --heading-color: #ffffff;
+            --sidebar-bg: #14171a;
+            --sidebar-border: #2d333b;
+            --code-bg: #111315;
+            --code-border: #2d333b;
+            --code-color: #ff9d00;
+            --nav-color: #8b949e;
+            --nav-hover-bg: #2d333b;
+            --nav-group-color: #6e7681;
+            --alert-success-bg: rgba(16, 185, 129, 0.1);
+            --alert-warning-bg: rgba(255, 80, 0, 0.1);
+            --btn-bg: #2d333b;
+            --btn-border: #444c56;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+            padding: 24px 16px;
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: background-color 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle {
+            background-color: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            color: var(--heading-color);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            opacity: 0.8;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--nav-color);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            color: var(--heading-color);
+            background-color: var(--nav-hover-bg);
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            background-color: rgba(255, 80, 0, 0.1);
+            font-weight: 500;
+        }
+
+        .nav-group {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--nav-group-color);
+            margin-top: 24px;
+            margin-bottom: 12px;
+            padding-left: 12px;
+        }
+
+        /* Main content */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 48px;
+            background-color: var(--bg-color);
+            transition: background-color 0.3s;
+        }
+
+        .content-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 { font-size: 2.25rem; font-weight: 700; color: var(--heading-color); margin-bottom: 24px; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: var(--heading-color); margin-top: 40px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--sidebar-border); }
+        h3 { font-size: 1.25rem; font-weight: 600; color: var(--heading-color); margin-top: 24px; margin-bottom: 12px; }
+        
+        p { margin-bottom: 16px; font-size: 1rem; }
+        
+        ul, ol { margin-bottom: 16px; padding-left: 24px; }
+        li { margin-bottom: 8px; }
+
+        code {
+            font-family: ui-monospace, Monaco, "Consolas", monospace;
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            border: 1px solid var(--code-border);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 24px;
+            border: 1px solid var(--code-border);
+        }
+
+        pre code {
+            background-color: transparent;
+            color: var(--heading-color);
+            padding: 0;
+            border: none;
+        }
+
+        .alert {
+            padding: 16px;
+            border-left: 4px solid var(--primary-color);
+            background-color: var(--alert-warning-bg);
+            margin-bottom: 24px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .alert-success {
+            border-color: #10b981;
+            background-color: var(--alert-success-bg);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            ⚡ VScript Power
+        </div>
+
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙 Mode Sombre</button>
+        
+        <a href="#intro" class="nav-item active" onclick="showSection('intro')">Introduction</a>
+        <a href="#installation" class="nav-item" onclick="showSection('installation')">Installation</a>
+        
+        <div class="nav-group">Configuration</div>
+        <a href="#config-general" class="nav-item" onclick="showSection('config-general')">Général & Accès</a>
+        <a href="#config-powers" class="nav-item" onclick="showSection('config-powers')">Pouvoirs & Cooldowns</a>
+        <a href="#config-discord" class="nav-item" onclick="showSection('config-discord')">Logs Discord</a>
+
+        <div class="nav-group">Les Pouvoirs</div>
+        <a href="#powers-list" class="nav-item" onclick="showSection('powers-list')">Liste des pouvoirs</a>
+        
+        <div class="nav-group">FAQ</div>
+        <a href="#faq" class="nav-item" onclick="showSection('faq')">Anticheat & Solutions</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- INTRODUCTION -->
+            <div id="intro" class="section active">
+                <h1>Introduction</h1>
+                <p>Bienvenue dans la documentation officielle de <strong>VScript Power</strong> !</p>
+                <p>Ce script a été conçu pour donner à vos administrateurs et modérateurs des capacités amusantes et impressionnantes, idéales pour animer des événements ou tourner des vidéos TikTok. Mais il est également le point de départ parfait pour concevoir un <strong>Roleplay Fantastique (Fantasy RP)</strong> de manière extrêmement simple à prendre en main ! Donnez des super-pouvoirs de façon fiable tout en gardant un serveur performant.</p>
+                
+                <div class="alert alert-success">
+                    <strong>100% AntiCheat Safe !</strong> Le développement a été axé sur la sécurité. Toutes les particules et explosions problématiques sont gérées en asynchrone par le serveur. Les anticheats ne vous banniront pas.
+                </div>
+
+                <h3>Pourquoi ce script ?</h3>
+                <ul>
+                    <li>Interface utilisateur (NUI) ultra riche et optimisée.</li>
+                    <li>Configuration poussée (Temps d'attente, logs discord).</li>
+                    <li>Synchronisation serveur de haute fidélité.</li>
+                </ul>
+            </div>
+
+            <!-- INSTALLATION -->
+            <div id="installation" class="section">
+                <h1>Installation</h1>
+                <p>L'installation s'effectue comme n'importe quelle ressource FiveM basique.</p>
+                
+                <ol>
+                    <li>Téléchargez et extrayez le dossier <code>vscript_power</code>.</li>
+                    <li>Placez ce dossier dans le dossier <code>resources</code> de votre serveur.</li>
+                    <li>Dans votre fichier <code>server.cfg</code>, ajoutez la ligne suivante :</li>
+                </ol>
+<pre><code># Ajouter les pouvoirs admin
+ensure vscript_power</code></pre>
+                
+                <p>C'est tout ! Vous n'avez pas besoin de script additionnel ou de base de données SQL.</p>
+            </div>
+
+            <!-- CONFIG ACCÈS -->
+            <div id="config-general" class="section">
+                <h1>Général & Accès</h1>
+                <p>Ouvrez le fichier <code>config.lua</code> placé à la racine du script. C'est ici que toute la magie s'opère.</p>
+                
+                <h2>Accès Whitelist</h2>
+                <p>Pour des raisons de sécurité, nous utilisons l'ID Discord du joueur pour déverrouiller la tablette des pouvoirs. Récupérez les ID de vos admins et ajoutez-les ici :</p>
+<pre><code>Config.WhitelistedDiscordIDs = {
+    "996761385738457141", -- Mettez l'ID de votre Admin 1
+    "384311968191873044", -- Admin 2...
+}</code></pre>
+
+                <h2>Touche par défaut</h2>
+                <p>La touche pour ouvrir la tablette en jeu. Utilisez la table de keycodes de FiveM.</p>
+<pre><code>Config.MenuKey = 166 -- F5 par défaut</code></pre>
+            </div>
+
+            <!-- CONFIG POUVOIRS -->
+            <div id="config-powers" class="section">
+                <h1>Pouvoirs & Cooldowns</h1>
+                <p>Vous souhaitez créer un serveur Roleplay strict mais garder certains pouvoirs pour des petits événements ? Vous pouvez désactiver totalement un pouvoir, empêchant n'importe qui de l'utiliser.</p>
+
+                <h2>Activer / Désactiver</h2>
+<pre><code>Config.EnabledPowers = {
+    godmode = true,
+    aura = true,
+    apocalypse = false -- Le pouvoir "Apocalypse" n'apparaîtra plus sur la tablette !
+}</code></pre>
+
+                <h2>Cooldowns (Temps d'attente)</h2>
+                <p>Imposez une limite de temps avant qu'un joueur ne puisse réutiliser une capacité, spécifié en millisecondes.</p>
+<pre><code>Config.Cooldowns = {
+    boulefeu = 3000, -- 3 secondes avant la prochaine météorite
+    explosion = 15000, -- 15 secondes
+    apocalypse = 60000 -- 1 minute avant la prochaine apocalypse
+}</code></pre>
+            </div>
+
+            <!-- CONFIG DISCORD -->
+            <div id="config-discord" class="section">
+                <h1>Logs Discord</h1>
+                <p>Surveillez l'activité de vos administrateurs même quand vous n'êtes pas sur le jeu.</p>
+                
+                <div class="alert">
+                    <strong>Important :</strong> Si vous laissez le champ <code>WebhookURL</code> vide (<code>""</code>), le script ne tentera pas d'envoyer de log. C'est très utile si vous ne voulez pas de logs.
+                </div>
+
+<pre><code>Config.WebhookURL = "https://discord.com/api/webhooks/xxxxxx..."
+Config.WebhookName = "VScript Power Logs"
+Config.WebhookAvatar = "https://i.imgur.com/W2o6sE6.png"</code></pre>
+
+                <p>Le webhook Discord enverra des informations lisibles et claires : le nom de Steam, l'ID FiveM, la licence Rockstar, et l'identifiant Discord pour facilement repérer le joueur.</p>
+            </div>
+
+            <!-- LISTE -->
+            <div id="powers-list" class="section">
+                <h1>Les pouvoirs disponibles</h1>
+                <p>Voici la liste des effets que vous pouvez déclencher sur la version actuelle de VScript Power :</p>
+                
+                <ul>
+                    <li><strong>God Mode :</strong> Vie bloquée à 100%, aucune chute, aucune balle ne passe.</li>
+                    <li><strong>Aura de Feu :</strong> Effet visuel constant modéré, excellent pour des cinématiques.</li>
+                    <li><strong>Tempête de Feu :</strong> Variante extrême de l'aura.</li>
+                    <li><strong>Lance-Flammes :</strong> Permet de cramer les environs proches.</li>
+                    <li><strong>Traînée de feu :</strong> Vous laisse un couloir de flammes derrière vos pas (idéal à grande vitesse).</li>
+                    <li><strong>Bras Enflammés :</strong> Vos coups se transforment en bombes. Les joueurs seront propulsés en l'air.</li>
+                    <li><strong>Boule de feu (Météorite manuelle) :</strong> Cliquez sur B, visez un point, une météorite arrive sur le curseur.</li>
+                    <li><strong>Explosion en face :</strong> Déclenche un enchaînement explosif sur 30 mètres en ligne droite.</li>
+                    <li><strong>Apocalypse :</strong> Le spectacle ultime. Sur 150m, des dizaines de rochers enflammés s'écrasent sur les joueurs environnants pendant 15 secondes. La caméra se mettra à trembler.</li>
+                </ul>
+            </div>
+
+            <!-- FAQ -->
+            <div id="faq" class="section">
+                <h1>Anticheat & Solutions</h1>
+                <p>Une question très récurrente tourne autour du comportement de nos explosions face aux anticheats FiveM. Nous avons géré le problème de sorte qu'il n'existe plus.</p>
+
+                <h2>Peur de l'Anticheat ?</h2>
+                <p>Les anticheats bannissent lorsqu'ils voient votre PC demander l'affichage d'une explosion. Dans VScript Power, votre PC (le client) ne crée JAMAIS d'explosion.</p>
+                <p>Votre PC demande au serveur si vous avez le droit. Le serveur s'assure que vous avez la permission. Puis le serveur déclenche l'événement d'explosion LUI-MÊME. Comme la source de l'explosion est le serveur physique, l'anticheat WaveShield/FiveGuard ignore silencieusement, pensant que c'est une composante interne légitime.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Section Navigation
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            const clicked = Array.from(document.querySelectorAll('.nav-item')).find(el => el.getAttribute('onclick').includes(id));
+            if (clicked) clicked.classList.add('active');
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('themeBtn');
+        let isDark = localStorage.getItem('vsp_theme') === 'dark';
+
+        function applyTheme() {
+            if (isDark) {
+                document.body.classList.add('dark-theme');
+                themeBtn.innerHTML = '☀️ Mode Clair';
+            } else {
+                document.body.classList.remove('dark-theme');
+                themeBtn.innerHTML = '🌙 Mode Sombre';
+            }
+        }
+
+        function toggleTheme() {
+            isDark = !isDark;
+            localStorage.setItem('vsp_theme', isDark ? 'dark' : 'light');
+            applyTheme();
+        }
+
+        // Init theme on load
+        applyTheme();
+    </script>
+</body>
+</html>
